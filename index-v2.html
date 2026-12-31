@@ -1,0 +1,366 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Temiz Nefes</title>
+<meta name="claude:search" content="Türkçe sigara bırakma takip uygulaması. Canlı sayaç, istek kaydı, takvim, sağlık başarımları ve tasarruf hesabı; yeşil-mavi mobil tasarım.">
+<style>
+:root{--bg:#eef8f6;--c:#fff;--t:#0d2b33;--g:#0b8f6a;--b:#1668a8;--r:#c62828;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08191f;--c:#102a33;--t:#e2f4f0;--g:#36c79a;--b:#5ab0e8;--r:#e53935;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#08191f;--c:#102a33;--t:#e2f4f0;--g:#36c79a;--b:#5ab0e8;--r:#e53935;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui,sans-serif}
+#app{max-width:480px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(100px + env(safe-area-inset-bottom))}
+.card{background:var(--c);border-radius:16px;padding:14px;margin:10px 0}
+button,input,select,textarea{font:inherit;color:var(--t);background:var(--c);border:2px solid var(--g);border-radius:12px;padding:10px;margin:3px 0}
+input,textarea{width:100%}button.p,.on{background:var(--g);color:var(--bg)}
+button.red{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2 .card{margin:0}b.n{display:block;font-size:22px;color:var(--b)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}.g3 .card{margin:0;padding:10px 8px;text-align:center;cursor:pointer;transition:transform .15s}.g3 .card:active{transform:scale(.95)}
+.g3 b.n{font-size:17px;margin:2px 0}.g3 progress{height:7px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk button{padding:6px 0;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;background:var(--c);padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0001}
+nav .p{background:var(--r);border-color:var(--r);color:#fff;border-radius:30px;padding:14px;animation:plr 2s infinite}
+@keyframes plr{0%{box-shadow:0 0 0 0 #c6282899}100%{box-shadow:0 0 0 14px #c6282800}}
+progress{width:100%;accent-color:var(--g)}
+.cat{font-size:80px;text-align:center;animation:h 1.6s infinite}@keyframes h{50%{transform:translateY(-10px) rotate(4deg)}}
+#pop{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:24px;z-index:5;text-align:center;overflow-y:auto}
+#pop .card{max-width:420px;width:100%;max-height:85vh;overflow-y:auto;text-align:left}
+.sign{font:italic 34px cursive;white-space:nowrap;overflow:hidden;width:0;border-bottom:2px solid;animation:w 2s forwards}@keyframes w{to{width:100%}}
+.hero{background:linear-gradient(140deg,#0b8f6a,#1668a8);color:#fff;text-align:center;position:relative;overflow:hidden}.hero b.n{color:#fff;font-size:30px;font-variant-numeric:tabular-nums}
+.hero:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:#fff2;right:-60px;top:-90px;animation:br 5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.4)}}
+.card{box-shadow:0 6px 18px #0b4f5c22;animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.g2 svg.i,.g3 svg.i{color:var(--g);display:block;margin:0 auto 2px}.wk button:disabled{opacity:.3}button:active{transform:scale(.95)}
+.cat svg{width:110px;height:110px}.tail{transform-origin:75px 80px;animation:tl 1.2s ease-in-out infinite alternate}@keyframes tl{to{transform:rotate(18deg)}}.eye{transform-box:fill-box;transform-origin:center;animation:bl 3s infinite}@keyframes bl{95%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.stone{position:fixed;left:50%;top:50%;width:30px;height:26px;border-radius:45%;background:#78848a;animation:th .5s .4s both ease-in}@keyframes th{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(5)}}
+.crack{position:fixed;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}.tap{position:fixed;bottom:40px;left:0;right:0;color:#fff}
+.angry .cat{animation:sh .2s infinite}.angry svg [fill="#1668a8"],.angry svg [fill="#1e7fc4"]{fill:#b93a32}@keyframes sh{50%{transform:translateX(6px)}}
+.leave{animation:lv 2s 2.2s forwards}@keyframes lv{to{transform:translateX(130vw)}}
+
+/* Kumbara Widget Stilleri */
+.jars-wrap{display:flex;justify-content:center;gap:14px;margin:12px 0 8px}
+.jar-box{text-align:center;position:relative}
+.jar-lid{width:64px;height:10px;background:linear-gradient(90deg,#6c848a,#9fb6bc,#6c848a);border-radius:4px;margin:0 auto -2px;position:relative;z-index:2;border:1px solid #485b60}
+.jar{width:108px;height:126px;border:3px solid #78b3c2aa;border-radius:16px 16px 22px 22px;background:linear-gradient(120deg,#ffffff66 0%,#d7f2f744 45%,#ffffff22 100%);position:relative;overflow:hidden;box-shadow:inset 0 0 14px #56a3b544,0 6px 14px #0001;padding:6px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:4px}
+.jar:after{content:"";position:absolute;top:10px;left:8px;width:8px;height:85px;border-radius:8px;background:#fff7;pointer-events:none}
+.cig{width:10px;height:28px;border-radius:2px;background:linear-gradient(to bottom,#f4f4f2 0%,#f4f4f2 66%,#d9954c 66%,#d9954c 100%);border:1px solid #0002;box-shadow:0 1px 2px #0002;position:relative}
+.cig:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#6d6d6d;border-radius:1px 1px 0 0}
+.cig.drop{animation:cdrop .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes cdrop{0%{transform:translateY(-110px) rotate(-25deg);opacity:0}70%{transform:translateY(4px) rotate(6deg);opacity:1}100%{transform:translateY(0) rotate(0)}}
+.jar-lbl{font-size:12px;margin-top:4px;opacity:.85}
+.stage-done{border-left:4px solid var(--g)}
+.stage-wait{opacity:.82}
+.dev-note{margin-top:12px;padding:10px 12px;border-left:4px solid var(--b);background:#1668a814;border-radius:8px;font-style:italic}
+.mot-box{margin-top:10px;padding:10px 12px;border-left:4px solid var(--g);background:#0b8f6a14;border-radius:10px;font-style:italic;font-size:15px}
+.rel-list{padding-left:18px;margin:8px 0;line-height:1.5}
+.rel-head{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;color:var(--g)}
+</style></head><body><div id="app"></div><div id="pop"></div>
+<script>
+const APP_VER='2.0.0(r)';
+const $=s=>document.querySelector(s),app=$('#app'),H=36e5,D=24*H,Y=365*D;
+let S={};try{S=JSON.parse(localStorage.tn||'{}')}catch(e){}
+const save=()=>{try{localStorage.tn=JSON.stringify(S)}catch(e){}};
+const esc=s=>String(s??'').replace(/[<>&"]/g,c=>'&#'+c.charCodeAt()+';');
+const key=d=>new Date(d).toLocaleDateString('sv');
+const MOODS=['😄','🙂','😐','😟','😣','😡'];
+const svg=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const face=m=>{const i=MOODS.indexOf(m);return i<0?'·':svg('<circle cx="12" cy="12" r="10"/><path d="M8.5 9v.5M15.5 9v.5"/><path d="'+['M7 13q5 8 10 0z','M8 14q4 4 8 0','M8 15h8','M8 16q4-3 8 0','M8 17q4-6 8 0','M8 16q4-4 8 0M6.500 6l4 2M17.500 6l-4 2'][i]+'"/>')};
+const I={
+  money:svg('<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M15 12h6"/>'),
+  time:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  life:svg('<path d="M12 20S3 14 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 14 12 20 12 20z"/>'),
+  no:svg('<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12M8 13h8"/>'),
+  cup:svg('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v5M8 20h8"/>'),
+  lock:svg('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),
+  gear:svg('<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>'),
+  home:svg('<path d="M4 11l8-7 8 7v9H4z"/>'),
+  lung:svg('<path d="M12 4v8M12 12C9 12 5 10 4 15c-1 4 1 6 3 6s3-2 3-5v-4M12 12c3 0 7-2 8 3 1 4-1 6-3 6s-3-2-3-5v-4"/>'),
+  nic:svg('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'),
+  body:svg('<circle cx="12" cy="5" r="2.5"/><path d="M12 8v6m-4-4h8m-4 4l-3 7m3-7l3 7"/>'),
+  info:svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>'),
+  back:svg('<path d="M15 6l-6 6 6 6"/>')
+};
+const CAT='<div class="cat"><svg viewBox="0 0 100 100"><path class="tail" d="M70 85q28 0 18-28" fill="none" stroke="#1668a8" stroke-width="8" stroke-linecap="round"/><ellipse cx="50" cy="76" rx="27" ry="21" fill="#1668a8"/><path d="M24 50L22 12l20 15h16l20-15-2 38q-4 20-26 20T24 50z" fill="#1e7fc4"/><g fill="#fff"><ellipse class="eye" cx="39" cy="43" rx="5" ry="7"/><ellipse class="eye" cx="61" cy="43" rx="5" ry="7"/></g><path d="M46 54h8l-4 5z" fill="#8ff0cd"/></svg></div>';
+const MOT=['İlk adım en cesur adımdır.','Kalbin şimdiden rahatlıyor.','İsteği yönetebildiğini gösterdin.','Kanın temizleniyor, devam!','Bir tam gün senin.','Hayatın tadı geri geliyor.','En zor eşiği aşıyorsun.','Bir hafta: artık bunu biliyorsun.','Her nefes biraz daha rahat.','Bir ay önceki sen gurur duyardı.','Gücün alışkanlığından büyük.','Ciğerlerin yenilenmeye devam ediyor.','Koca bir yıl. Muhteşemsin.','Beş yıllık özgürlük.','On yıl: sen artık bir ilhamsın.'];
+
+const CRAVE_QUOTES=[
+  '“Kendine hâkim olan, dünyaya hâkim olur.” — Seneca',
+  '“Güç, bedensel kapasiteden değil, boyun eğmeyen iradeden gelir.” — Mahatma Gandhi',
+  '“En büyük zafer, insanın kendisini yenmesidir.” — Platon',
+  '“Bin millik bir yolculuk tek bir adımla başlar.” — Lao Tzu',
+  '“Düşüşümüz değil, her düştüğümüzde yeniden kalkışımız bizi yüceltir.” — Konfüçyüs',
+  '“Bugün yapacağın seçim, yarınki hayatını şekillendirir.”',
+  '“Alışkanlıklar önce ince bir ağ gibidir, sonra kırılması güç bir halat olur. İpi şimdi bırak.” — İspanyol Atasözü',
+  '“Zorluklar, sıradan insanları olağanüstü bir kadere hazırlar.” — C. S. Lewis',
+  '“Başarı, her gün tekrarlanan küçük çabaların toplamıdır.” — Robert Collier',
+  '“İnsanın en büyük özgürlüğü, kendi kararlarına sahip çıkabilmesidir.” — Epiktetos',
+  '“Ne kadar yavaş gittiğin önemli değil, yeter ki durma.” — Konfüçyüs',
+  '“Karanlığa küfretmektense bir mum yak.” — Çin Atasözü',
+  '“İstek birkaç dakika sürer, pişmanlık ise saatlerce. Nefesini koru.”',
+  '“Bugün kendin için savaşan, yarın kendine teşekkür eder.”'
+];
+
+let view='home',step=0,sel=key(Date.now()),logged=false,mood='😐',lastDrop=-1,craveQuote='',lastQuoteIdx=-1,registerMode=false;
+
+const M=[[15*6e4,'15 dakika','İlk isteğe karşı durdun. Motivasyon hedefi.'],[20*6e4,'20 dakika','Nabız ve tansiyon düşmeye başlar.'],[6*H,'6 saat','Motivasyon hedefi: vücudundaki nikotin azalıyor.'],[12*H,'12 saat','Kandaki karbonmonoksit normale döner.'],[D,'24 saat','Kandaki nikotin büyük ölçüde temizlenir.'],[2*D,'48 saat','Tat ve koku duyusu iyileşmeye başlar.'],[3*D,'72 saat','Yoksunluk yoğun olabilir. Dayan, geçecek.'],[7*D,'1 hafta','Koca bir hafta! Odaklanma toparlanmaya başlar.'],[14*D,'2 hafta','Dolaşım ve akciğer fonksiyonu iyileşmeye başlar (2–12 hafta).'],[30*D,'1 ay','Öksürük ve nefes darlığı azalmaya başlar (1–9 ay).'],[90*D,'3 ay','Dolaşım ve akciğerlerde belirgin toparlanma.'],[270*D,'9 ay','Öksürük ve nefes darlığında azalma.'],[Y,'1 yıl','Koroner kalp hastalığı riski, içen birine göre yaklaşık yarıya iner.'],[5*Y,'5 yıl','Ağız, boğaz ve mesane kanseri riski belirgin azalır; inme riski 5–15 yılda içmeyen düzeyine yaklaşır.'],[10*Y,'10 yıl','Akciğer kanserinden ölüm riski, içenlere göre yaklaşık yarıya iner.']];
+
+/* 1. saatten 10. yıla kadar tıbbi aşamalar */
+const HEALTH={
+  lung:{
+    title:'Akciğerler',
+    icon:I.lung,
+    desc:'Araştırmalara göre sigarayı bıraktıktan sonra akciğer dokusunun ve hava yollarının zamanla yenilenme süreci.',
+    stages:[
+      [1*H,'1. Saat','Hava yollarındaki anlık tahriş durur. Oksijen alımı daha düzenli hale gelmeye başlar.'],
+      [6*H,'6. Saat','Karbonmonoksit seviyesi düşmeye başladığı için akciğerlerden kana geçen oksijen oranı artar.'],
+      [12*H,'12. Saat','Kandaki karbonmonoksit düzeyi normale döner; akciğerler dokulara daha verimli oksijen taşır.'],
+      [24*H,'24. Saat','Akciğerler birikmiş mukus ve diğer sigara artıklarını temizleme sürecine hız verir.'],
+      [72*H,'72. Saat','Bronş tüpleri gevşemeye başlar. Solunum kapasitesi artar ve nefes alıp vermek belirgin şekilde rahatlar.'],
+      [14*D,'2. Hafta','Akciğer fonksiyonu ve kan dolaşımı iyileşme sürecine girer (2–12 hafta boyunca artış devam eder).'],
+      [30*D,'1. Ay','Akciğerlerdeki silia (temizleyici tüycükler) yeniden aktifleşmeye başlar. Balgam ve öksürük azalır.'],
+      [90*D,'3. Ay','Akciğer kapasitesi %10’a varan oranda artabilir; merdiven çıkarken veya egzersizde nefes darlığı hafifler.'],
+      [270*D,'9. Ay','Silia tüycükleri büyük ölçüde yenilenir. Akciğer enfeksiyonlarına karşı direnç artar, hırıltı belirgin azalır.'],
+      [Y,'1. Yıl','Akciğerlerin günlük temizlik kapasitesi ve genel solunum performansı çok daha sağlıklı bir düzeye ulaşır.'],
+      [5*Y,'5. Yıl','Kronik bronşit ve hava yolu iltihabı riski belirgin ölçüde düşer.'],
+      [10*Y,'10. Yıl','DSÖ ve Amerikan Kanser Derneği verilerine göre akciğer kanserinden ölüm riski, içmeye devam eden birine göre yaklaşık yarıya iner.']
+    ]
+  },
+  nic:{
+    title:'Nikotin',
+    icon:I.nic,
+    desc:'Vücuttaki nikotin seviyesinin düşüşü, beyindeki reseptörlerin toparlanması ve sigara isteğinin azalma süreci.',
+    stages:[
+      [1*H,'1. Saat','Nikotin yarılanma ömrü yaklaşık 2 saattir. Kandaki seviye hızla düşmeye başlar; ilk hafif istek gelebilir.'],
+      [6*H,'6. Saat','Kandaki nikotinin büyük kısmı parçalanır. Beyin dopamin alışkanlığını aramaya başlar; su içmek isteği hafifletir.'],
+      [12*H,'12. Saat','Nikotin metaboliti kotinin düşüşe geçer. Huzursuzluk ve odaklanma zorluğu olabilir ama geçicidir.'],
+      [24*H,'24. Saat','Kandaki aktif nikotin düzeyi büyük ölçüde temizlenir. İlk günün tamamlanması en kritik psikolojik eşiktir.'],
+      [48*H,'48. Saat','Nikotin neredeyse tamamen vücuttan atılır. Fiziksel istek dalgalar halinde gelir (genelde 3–5 dakika sürer).'],
+      [72*H,'72. Saat','Yoksunluk belirtilerinin (gerginlik, baş ağrısı, şiddetli istek) zirve yaptığı gündür; bugünden sonra fiziksel bağımlılık hızla kırılır.'],
+      [7*D,'1. Hafta','Fiziksel nikotin isteği ciddi oranda azalır. Artık mücadele daha çok alışkanlık ve tetikleyicilerle ilgilidir.'],
+      [14*D,'2. Hafta','Beyindeki nikotin reseptörleri (asetilkolin reseptörleri) normal duyarlılığa doğru geri dönmeye başlar.'],
+      [30*D,'1. Ay','Günlük ani nikotin krizleri seyrekleşir. Uyku kalitesi ve dikkat süresi toparlanır.'],
+      [90*D,'3. Ay','Beynin ödül merkezi (dopamin sistemi) sigarasız doğal zevklere normale yakın tepki vermeye başlar.'],
+      [Y,'1. Yıl','Nikotin bağımlılığı fiziksel olarak geride kalır; istek artık yalnızca nadir stres veya ortam tetikleyicilerinde çıkabilir.'],
+      [5*Y,'5. Yıl','Psikolojik ve davranışsal tetikleyiciler büyük ölçüde söner; sigara hayat rutininin tamamen dışına çıkar.'],
+      [10*Y,'10. Yıl','Uzun dönem tam özgürlük: beyin ve sinir sistemi nikotin etkisinden tamamen arınmış düzeydedir.']
+    ]
+  },
+  body:{
+    title:'Vücut',
+    icon:I.body,
+    desc:'Kalp, damar, bağışıklık, tat-koku ve genel vücut sağlığında zamanla gerçekleşen tüm tıbbi değişimler.',
+    stages:[
+      [1*H,'1. Saat','Kalp atış hızı ve kan basıncı içilen zamana kıyasla belirgin şekilde düşer. El ve ayaklardaki kan akışı iyileşmeye başlar.'],
+      [6*H,'6. Saat','Damarlardaki kasılma azalır; kalp oksijen pompalamak için daha az yorulur.'],
+      [12*H,'12. Saat','Kandaki zehirli karbonmonoksit normale döner. Hücrelere giden oksijen seviyesi yükselir, yorgunluk hissi azalabilir.'],
+      [24*H,'24. Saat','Kalp krizi riski ilk günden itibaren düşmeye başlar. Vücudun stres hormonları dengelenmeye başlar.'],
+      [48*H,'48. Saat','Zedelenen sinir uçları yenilenmeye başlar. Tat ve koku duyusu belirgin şekilde keskinleşir.'],
+      [72*H,'72. Saat','Vücut enerji seviyesini toparlar. Cilt altı dolaşımı hızlanmaya başlar.'],
+      [14*D,'2. Hafta','Kan dolaşımı güçlenir, yürüyüş ve spor daha kolay hale gelir. Diş etlerine giden kan akışı düzelir.'],
+      [30*D,'1. Ay','Cilt rengi daha canlı görünmeye başlar. Bağışıklık sistemi toparlanır.'],
+      [90*D,'3. Ay','Dolaşım sistemi ciddi şekilde güçlenir; iyileşme ve yara kapanma hızı artar.'],
+      [270*D,'9. Ay','Genel enerji düzeyi yükselir, uyku ve solunum kalitesi belirgin iyileşir.'],
+      [Y,'1. Yıl','Koroner kalp hastalığı riski, sigara içen birine göre yaklaşık yarıya iner.'],
+      [5*Y,'5. Yıl','Ağız, boğaz ve yemek borusu kanseri riski yarı yarıya azalır; inme (felç) riski 5–15 yıl içinde içmeyen düzeyine yaklaşır.'],
+      [10*Y,'10. Yıl','Mesane, böbrek ve pankreas kanseri riski düşer; genel yaşam beklentisi ve kalitesi ciddi ölçüde artar.']
+    ]
+  }
+};
+
+const Q=['Bir sigarayı reddetmek, kendini seçmektir.','İstek geçer, gurur kalır.','Bugün içmemen yeterli.','Ciğerlerin sana teşekkür ediyor.','Duman değil, nefes biriktir.','Her temiz saat bir kazançtır.','Sigara stresi çözmez, sadece erteler.','Düşsen de yeniden başlayabilirsin.','Paran cebinde, sağlığın seninle.','Alışkanlık güçlü, kararın daha güçlü.','Derin bir nefes al. Bunu artık daha iyi yapıyorsun.','Sevdiklerin dumansız seni hak ediyor.','Küçük zaferler büyük hayatlar kurar.','Bir tane bile masum değil.'];
+const ASK=[['ad','Miyav! Kullanıcı adın ne olsun?'],['pw','Bir şifre belirle (en az 4 karakter).'],['cig','Günde kaç dal içiyorsun?','number'],['born','Kaç yılında doğdun?','number'],['price','Bir paket (20 dal) kaç TL?','number'],['min','Bir sigarayı kaç dakikada içersin?','number'],['why','Neden bırakmak istiyorsun?',['Sağlık','Spor','Ekonomi','Huzur','Ailem']],['hard','En çok ne zaman canın çekiyor?',['Kahve/çay','Yemek sonrası','Stres','Arkadaş ortamı']],['tried','Daha önce bırakmayı denedin mi?',['Evet','Hayır']],['fail','Sence neden olmadı?',['Stres','Yoksunluk','Çevrem','Kilo kaygısı','Bir taneden bir şey olmaz dedim']],['when','Sigarayı ne zaman bıraktın?','when']];
+async function hash(s){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(h)].join('.')}catch(e){return btoa(encodeURIComponent(s))}}
+const elapsed=()=>(S.locked||Date.now())-S.quit;
+const stats=()=>{const n=elapsed()/D*S.cig;return{n,money:n/20*S.price,time:n*S.min,life:n*20}};
+const dur=m=>m>=1440?Math.floor(m/1440)+' gün '+Math.floor(m%1440/60)+' sa':Math.floor(m/60)+' sa '+Math.floor(m%60)+' dk';
+const clock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/86400)+' gün '+[s/3600%24,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')};
+const choice=(a,f,cur)=>a.map(x=>`<button class="${x==cur?'on':''}" onclick="${f}('${x}')">${x}</button>`).join(' ');
+
+function pickCraveQuote(){
+  let idx=Math.floor(Math.random()*CRAVE_QUOTES.length);
+  if(CRAVE_QUOTES.length>1&&idx===lastQuoteIdx)idx=(idx+1)%CRAVE_QUOTES.length;
+  lastQuoteIdx=idx;
+  craveQuote=CRAVE_QUOTES[idx];
+}
+
+/* Günlük Kumbara Yardımcıları (20+20) */
+function ensureJar(){
+  const today=key(Date.now());
+  if(!S.jar)S.jar={date:today,today:0,total:0};
+  if(S.jar.date!==today){S.jar.date=today;S.jar.today=0;save()}
+  return S.jar;
+}
+function addJar(silent){
+  const j=ensureJar();
+  if(j.today>=40){
+    if(!silent)alertBox('Bugünkü 2 kumbara (20 + 20 = 40 dal) tamamen doldu. Yarın tekrar sıfırlanacak.');
+    return false;
+  }
+  j.today++;j.total=(j.total||0)+1;lastDrop=j.today;save();
+  try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+  if(!silent){render();check();}
+  return true;
+}
+function renderJars(){
+  const j=ensureJar(),c1=Math.min(20,j.today),c2=Math.max(0,Math.min(20,j.today-20));
+  const cigs=(n,offset)=>Array.from({length:n},(_,i)=>{const idx=offset+i+1;return `<div class="cig ${idx===lastDrop?'drop':''}"></div>`}).join('');
+  return `<div class="card"><b>Kumbara</b> <small style="float:right">Bugün: ${j.today}/40 · Toplam: ${j.total||0}</small>
+  <div class="jars-wrap">
+    <div class="jar-box"><div class="jar-lid"></div><div class="jar">${cigs(c1,0)}</div><div class="jar-lbl">1. Kumbara (${c1}/20)</div></div>
+    <div class="jar-box"><div class="jar-lid"></div><div class="jar">${cigs(c2,20)}</div><div class="jar-lbl">2. Kumbara (${c2}/20)</div></div>
+  </div>
+  <button class="p" style="width:100%" onclick="addJar(false)">Canım istedi ama içmedim (+1 kumbaraya)</button>
+  <div style="text-align:center;margin-top:4px"><small>Her gün otomatik yenilenir (20 + 20 kapasite).</small></div></div>`;
+}
+
+/* Güncelleme Notları Pop-up'ı (Emojisiz, SVG ikonlu) */
+function showNotes(manual){
+  if(!manual && S.ver===APP_VER)return;
+  pop(`<div class="card">
+    <div class="rel-head">${I.info}<h2 style="margin:0;color:var(--t)">Yenilikler (${APP_VER})</h2></div>
+    <ul class="rel-list">
+      <li><b>Akciğerler, Nikotin ve Vücut widget'ları</b> menüye eklendi. Tıklayıp <b>1. saatten 10. yıla</b> kadar aşamalı ve yüzdelik tıbbi bilgileri takip edebilirsin.</li>
+      <li><b>20 + 20 Cam Kumbara:</b> Canın istediğinde ama içmediğinde sigarayı animasyonla kumbaraya atabilirsin. Her gün yenilenir.</li>
+      <li><b>Yeni Başarımlar:</b> Akciğer, nikotin, vücut ve kumbara direnişi hedefleri eklendi.</li>
+      <li><b>Kırmızı Acil Butonlar:</b> "Sigara içmek istiyorum" ve içindeki "Sigara içtim" tuşu kırmızı yapıldı ve doğrudan aynı işleme bağlandı.</li>
+      <li><b>Küçük Değişiklikler — ${APP_VER}:</b>
+        <ul style="padding-left:16px;margin:4px 0">
+          <li>"Sigara içmek istiyorum" ekranında her açılışta farklı bir ünlü motivasyon sözü görünür.</li>
+          <li>"Kaydet, içmeyeceğim" tuşuna basıldığında kumbaraya otomatik +1 sigara eklenir.</li>
+          <li>Giriş ekranına her zaman görünür <b>Kayıt ol</b> butonu eklendi; oturum kapatıldığında başka bir hesapla kayıt olunabilir.</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="dev-note">
+      <b>Geliştirici Notu:</b><br>
+      Bu uygulamayı yaptığımda sigarayı çoktan bırakmıştım. Kendim test ediyorum. En değerli kendinizsiniz. Başkası değil!
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="p" style="width:100%" onclick="closeNotes()">Tamam, Başlayalım</button>
+    </div>
+  </div>`);
+}
+function closeNotes(){
+  S.ver=APP_VER;save();shut();check();
+}
+
+function startRegister(){
+  step=0;registerMode=true;logged=false;onboard();
+}
+function cancelRegister(){
+  registerMode=false;render();
+}
+
+function onboard(){const q=ASK[step];
+if(!q){app.innerHTML=`<div class="card"><h2>Dumansız hayat anlaşması</h2><p>Ben <b>${esc(S.ad)}</b>, ${esc(S.why)} için bu uygulamayı kullanarak sigarayı bırakıyorum. İstek geldiğinde önce butona basacağım. Zorlanırsam destek isteyeceğim.</p><div id="sg"></div><button class="p" onclick="sign(this)">Onaylıyorum</button></div>`;return}
+const[k,t,ty]=q;app.innerHTML=CAT+`<div class="card">${t}</div>`+(ty=='when'?`<button class="p" onclick="ans('now')">Şimdi karar verdim, sıfırdan başlat</button><p>veya daha önce bıraktıysan tarih ve saati seç:</p><input type="datetime-local" id="in" max="${local(Date.now())}"><button onclick="ans($('#in').value)">Bu tarihten başlat</button>`:Array.isArray(ty)?choice(ty,'ans'):`<input id="in" type="${k=='pw'?'password':ty||'text'}" inputmode="${ty?'decimal':'text'}"><button class="p" onclick="ans($('#in').value)">Devam</button>`)+(S.done&&step===0?`<button style="width:100%;margin-top:8px" onclick="cancelRegister()">Giriş ekranına dön</button>`:'')}
+const local=t=>new Date(t).toLocaleString('sv').slice(0,16).replace(' ','T');
+async function ans(v){const k=ASK[step][0];v=v.trim();const n=+v,y=new Date().getFullYear();
+if(!v||k=='pw'&&v.length<4||['cig','price','min'].includes(k)&&!(n>0)||k=='born'&&!(n>1900&&n<y)||k=='when'&&v!='now'&&!(+new Date(v)<=Date.now()))return alertBox('Bu cevabı kontrol eder misin?');
+S[k]=k=='pw'?await hash(v):['cig','price','min','born'].includes(k)?n:v;step++;if(k=='tried'&&v=='Hayır')step++;onboard()}
+function sign(b){b.disabled=true;$('#sg').innerHTML=`<div class="sign">${esc(S.ad)}</div>`;setTimeout(()=>{const q=S.when=='now'?Date.now():+new Date(S.when);Object.assign(S,{quit:q,start:q,done:1,log:[],day:{},seen:[],slips:0,jar:{date:key(Date.now()),today:0,total:0},ver:APP_VER});S.seen=M.filter(m=>Date.now()-q>=m[0]).slice(0,-1).map(m=>m[1]);registerMode=false;logged=true;save();render();check()},2400)}
+function alertBox(h){const p=$('#pop');p.innerHTML=`<div class="card" style="text-align:center">${h}<br><button class="p" onclick="$('#pop').style.display='none';check()">Tamam</button></div>`;p.style.display='grid'}
+function music(){try{const a=new AudioContext;[523,659,784,1047,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.18;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+
+/* Sağlık Yüzde Hesabı (Aşama Orantılı) */
+function hPct(k){
+  const list=HEALTH[k].stages,el=elapsed();
+  let done=0;
+  for(const s of list){
+    if(el>=s[0])done++;
+    else return Math.min(100,((done+Math.min(1,el/s[0]))/list.length)*100);
+  }
+  return 100;
+}
+
+function goals(){
+  const s=stats(),r=S.log.filter(x=>x.t>S.quit&&!x.slip).length,jt=(S.jar&&S.jar.total)||0,jtd=(S.jar&&S.jar.today)||0;
+  return M.map(m=>[m[1],m[2],elapsed()/m[0]]).concat([
+    ['İlk adım','Anlaşmayı imzaladın!',1],
+    ['İlk direniş','İlk istek kaydın.',r],
+    ['10 direniş','10 kez isteği kaydettin.',r/10],
+    ['İlk paket parası','Bir paketlik para cebinde.',s.money/S.price],
+    ['1000 TL','Bin lira biriktirdin.',s.money/1000],
+    ['100 dal','100 sigara içmedin.',s.n/100],
+    ['İlk Kumbara','Toplam 20 sigarayı kumbaraya attın.',jt/20],
+    ['Çift Kumbara','Toplam 40 sigarayı kumbaraya attın.',jt/40],
+    ['Akciğer Destekçisi','Akciğerler 72 saat eşiğini geçti.',elapsed()/(72*H)],
+    ['Nikotinsiz Zihin','Nikotin büyük ölçüde vücuttan atıldı (48 saat).',elapsed()/(48*H)],
+    ['Yenilenen Vücut','1. ay tamamlandı, vücut yenilenmesi hızlandı.',elapsed()/(30*D)],
+    ['Bugün 10 Direniş','Bir günde 10 sigarayı kumbaraya attın.',jtd/10]
+  ]);
+}
+function check(){if(!logged||$('#pop').style.display=='grid')return;const g=goals().find(g=>g[2]>=1&&!S.seen.includes(g[0]));if(g){S.seen.push(g[0]);save();music();alertBox(`<div class="cat">${I.cup}</div><h2>${g[0]}</h2><p>Tebrikler! ${g[1]}</p><p><i>${MOT[M.findIndex(m=>m[1]==g[0])]||'Böyle devam!'}</i></p>`)}}
+
+function render(){
+  if(!S.done||registerMode)return onboard();
+  if(!logged){
+    app.innerHTML=`${CAT}<h1>Temiz Nefes</h1><input id="u" placeholder="Kullanıcı adı"><input id="p" type="password" placeholder="Şifre"><button class="p" style="width:100%" onclick="login()">Giriş yap</button><button style="width:100%;margin-top:8px" onclick="startRegister()">Kayıt ol</button>`;
+    return;
+  }
+  let h='';
+  if(S.locked){const t=stats();app.innerHTML=`<h2>Dumansız özetin</h2><div class="card hero">Dumansız kaldığın süre<b class="n">${clock(elapsed())}</b></div>`+[['Cebinde kalan',t.money.toFixed(2)+' TL'],['Kazandığın zaman',dur(t.time)],['Kazandığın tahmini ömür',dur(t.life)],['İçmediğin dal',Math.floor(t.n)],['Başarısız deneme',S.fails]].map(x=>`<div class="card">${x[0]}<b class="n">${x[1]}</b></div>`).join('')+'<button class="p" onclick="back()">Yeniden denemek istiyorum</button>';return}
+  if(view=='home'){
+    const now=new Date();h='<div class="wk">';
+    const first=key(S.start||S.quit),today=key(now),mon=new Date(now);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
+    for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(d.getDate()+i);const k=key(d),off=k<first||k>today,n=Math.round((new Date(k)-new Date(key(S.quit)))/D)+1;h+=`<button class="${k==today?'on':''}" ${off?'disabled':''} onclick="sel='${k}';go('day')">${d.toLocaleDateString('tr',{weekday:'short'})}<br>${d.getDate()}<br>${off?I.lock:face(S.day[k])}<br><small>${!off&&n>0?n+'.g':'–'}</small></button>`}
+    h+=`</div><div class="card hero">Dumansız süren<b class="n" id="clk"></b><span id="nx"></span><progress id="np" max="1"></progress></div>
+    <div class="g2">${[I.money+'Cebinde kalan',I.time+'Kazandığın zaman',I.life+'Kazandığın tahmini ömür',I.no+'İçmediğin dal'].map((t,i)=>`<div class="card">${t}<b class="n" id="s${i}"></b></div>`).join('')}</div>
+    <div class="g3">
+      <div class="card" onclick="go('lung')">${I.lung}<small>Akciğerler</small><b class="n" id="hl_p">%0</b><progress id="hl_b" max="100"></progress></div>
+      <div class="card" onclick="go('nic')">${I.nic}<small>Nikotin</small><b class="n" id="hn_p">%0</b><progress id="hn_b" max="100"></progress></div>
+      <div class="card" onclick="go('body')">${I.body}<small>Vücut</small><b class="n" id="hb_p">%0</b><progress id="hb_b" max="100"></progress></div>
+    </div>`+renderJars()+`
+    <div class="card"><i>“${Q[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/D)%Q.length]}”</i></div>`;
+    const age=new Date().getFullYear()-S.born,py=S.cig/20;
+    h+=`<div class="card"><b>Sana özel</b><br><i>Attığın her adım sağlığına yatırım.</i><br>Yaşın yaklaşık ${age}; günde ${py.toFixed(1)} paket içiyordun. ${age<=45?'Bu yaşlarda bırakmak, erken ölüm riskinin büyük kısmını geri almanı sağlar.':'Her yaşta bırakmak ömür ve yaşam kalitesi kazandırır.'} ${S.cig>=10?'Yoksunluk için doktorunla nikotin bandı/sakızı veya ilaç desteğini konuş.':''} ${S.hard?'Zor anın: '+esc(S.hard)+'. O an için su iç, yürü, 5 dakika bekle.':''}<br><small>Bu bilgi tanı değildir. Ücretsiz destek: ALO 171.</small></div>
+    <div class="card"><small>Destek: <a style="color:var(--b)" href="mailto:iletisimbatuverse01@gmail.com">iletisimbatuverse01@gmail.com</a></small></div>`;
+  }
+  if(view=='lung'||view=='nic'||view=='body'){
+    const HOBJ=HEALTH[view],pct=hPct(view),el=elapsed();
+    h=`<button onclick="go('home')">${I.back} Menüye Dön</button>
+    <div class="card hero">${HOBJ.icon}<h2>${HOBJ.title}</h2><b class="n">%${pct.toFixed(1)}</b><progress max="100" value="${pct}"></progress><small>${HOBJ.desc}</small></div>`+
+    HOBJ.stages.map(s=>{
+      const p=Math.min(1,el/s[0]),done=p>=1;
+      return `<div class="card ${done?'stage-done':'stage-wait'}"><b>${done?I.cup:I.lock} ${s[1]}</b> <span style="float:right">%${(p*100).toFixed(done?0:1)}</span><br>${s[2]}<progress max="1" value="${p}"></progress></div>`;
+    }).join('')+`<small>Kaynaklar: DSÖ (WHO), CDC, Amerikan Kanser Derneği, MedlinePlus. Tıbbi bilgiler genel niteliktedir.</small>`;
+  }
+  if(view=='day'){const l=S.log.filter(x=>key(x.t)==sel);h=`<input type="date" value="${sel}" min="${key(S.start||S.quit)}" max="${key(Date.now())}" onchange="const v=this.value;if(v>=this.min&&v<=this.max)sel=v;render()"><div class="card">Bu gün nasıl hissettin?<br>${MOODS.map(m=>`<button class="${S.day[sel]==m?'on':''}" onclick="setDay('${m}')">${face(m)}</button>`).join(' ')}</div>`+(l.map(x=>`<div class="card">${new Date(x.t).toLocaleTimeString('tr').slice(0,5)} ${face(x.m)} İstek: ${x.r}/10<br>${esc(x.note)}${x.slip?'<br><b>İçildi</b>':''}</div>`).join('')||'<p>Bu gün için istek kaydı yok.</p>')}
+  if(view=='goal')h='<h2>Hayat Başarılarım</h2>'+goals().map((g,i)=>`<div class="card"><b>${g[2]>=1?I.cup:I.lock} ${g[0]}</b> <span id="pc${i}" style="float:right"></span><br>${g[2]>=1?g[1]+'<br><i>'+(MOT[i]||'Böyle devam!')+'</i>':'Zamanı gelince açılacak.'}<progress id="pr${i}" max="1"></progress></div>`).join('')+'<small>Kaynaklar: DSÖ (WHO), CDC, Amerikan Kanser Derneği, MedlinePlus. Süreler kişiden kişiye değişir.</small>';
+  if(view=='crave'){
+    if(!craveQuote)pickCraveQuote();
+    h=CAT+`<div class="card">İstek genelde birkaç dakikada geçer. Derin nefes al.<p>Canın ne kadar istiyor? <b id="rv">5</b>/10</p><input type="range" id="r" min="1" max="10" value="5" oninput="$('#rv').textContent=value">Nasıl hissediyorsun?<br>${MOODS.map(m=>`<button class="${m==mood?'on':''}" onclick="mood='${m}';this.parentNode.querySelectorAll('button').forEach(b=>b.className='');this.className='on'">${face(m)}</button>`).join(' ')}<textarea id="nt" placeholder="Kendine not"></textarea><button class="p" onclick="crave(0)">Kaydet, içmeyeceğim</button> <button class="red" onclick="smoke()">Sigara içtim</button><div class="mot-box">${craveQuote}</div></div>`;
+  }
+  if(view=='set')h=`<h2>Ayarlar</h2><div class="card">Tema<br><button onclick="theme('light')">Aydınlık</button> <button onclick="theme('dark')">Koyu</button></div><div class="card">Bırakma zamanı<b class="n">${new Date(S.quit).toLocaleString('tr')}</b></div>${S.fails?`<div class="card">Başarısız deneme<b class="n">${S.fails}</b></div>`:''}<button onclick="showNotes(true)">Güncelleme Notları (${APP_VER})</button> <button onclick="logged=false;registerMode=false;render()">Oturumu kapat</button><button class="red" style="display:block;width:100%;margin-top:40px" onclick="smoke()">Sigara içtim</button>`;
+  app.innerHTML=h+`<nav><button onclick="go('goal')">${I.cup}<br>Başarılarım</button><button class="p" onclick="go('crave')">Sigara içmek istiyorum</button><button onclick="go(view=='home'?'set':'home')">${view=='home'?I.gear+'<br>Ayarlar':I.home+'<br>Menü'}</button></nav>`;tick();lastDrop=-1
+}
+async function login(){if($('#u').value.trim()==S.ad&&await hash($('#p').value.trim())==S.pw){logged=true;registerMode=false;render();if(S.ver!==APP_VER)showNotes(false);else check()}else alertBox('Kullanıcı adı veya şifre yanlış.')}
+function go(v){if(v==='crave')pickCraveQuote();view=v;render();scrollTo(0,0)}
+function setDay(m){S.day[sel]=m;save();render()}
+function theme(t){S.theme=document.documentElement.dataset.theme=t;save()}
+function crave(slip){
+  const t=Date.now();
+  S.log.push({t,r:$('#r').value,m:mood,note:$('#nt').value,slip});
+  S.day[key(t)]=mood;
+  if(!slip)addJar(true);
+  save();
+  if(slip)return smoke();
+  go('home');check();
+}
+const pop=h=>{const p=$('#pop');p.innerHTML=h;p.style.display='grid'},shut=()=>{$('#pop').style.display='none';$('#pop').onclick=null};
+function smoke(){pop(`<div style="text-align:center">${CAT}<div class="stone"></div></div>`);setTimeout(()=>{const p=$('#pop');p.insertAdjacentHTML('beforeend','<svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50L20 0M50 50L85 5M50 50L100 45M50 50L90 100M50 50L40 100M50 50L0 80M50 50L0 30M36 27L62 22L74 48L66 70L46 74L27 63L30 40Z"/></svg><b class="tap">Ekrana dokun</b>');navigator.vibrate&&navigator.vibrate(300);p.onclick=angry},900)}
+const angry=()=>{$('#pop').onclick=null;pop(`<div class="card" style="text-align:center"><div class="angry">${CAT}</div><p><b>İlerlememiz boşa gitti. Çok iyi gidiyorduk, neden bunu kendine yapıyorsun? Bir daha yapalım mı?</b></p><button class="p" onclick="again()">Evet</button> <button onclick="giveUp()">Hayır</button></div>`)};
+function restart(){S.quit=Date.now();delete S.locked;S.seen=['İlk adım'];save();shut();go('home')}
+function again(){S.fails=(S.fails||0)+1;restart()}
+function giveUp(){S.fails=(S.fails||0)+1;S.locked=Date.now();save();pop(`<div class="card" style="text-align:center"><div class="leave">${CAT}<p><i>*derin bir nefes verir*</i></p></div><p>İyi, ne yaparsan yap… İhtiyacın olursa buradayım.</p></div>`);setTimeout(()=>{shut();render()},4500)}
+const back=()=>pop(`<div class="card" style="text-align:center">${CAT}<p>Yaşasın, geri döndün! Sayacı şimdi yeniden başlatalım mı?</p><button class="p" onclick="restart()">Evet, başlat</button> <button onclick="shut()">Vazgeç</button></div>`);
+function tick(){if(!logged||S.locked)return;const s=stats(),set=(i,v)=>{const e=$(i);if(e)e.textContent=v};
+set('#clk',clock(elapsed()));set('#s0',s.money.toFixed(2)+' TL');set('#s1',dur(s.time));set('#s2',dur(s.life));set('#s3',Math.floor(s.n));
+const nm=M.find(m=>m[0]>elapsed()),e=$('#np');if(e){e.value=nm?elapsed()/nm[0]:1;set('#nx',nm?'Sıradaki hedef: '+nm[1]:'Tüm hedefler tamam')}
+if(view=='home'){
+  [['hl','lung'],['hn','nic'],['hb','body']].forEach(([id,k])=>{
+    const p=hPct(k);set('#'+id+'_p','%'+p.toFixed(p<10?1:0));const b=$('#'+id+'_b');if(b)b.value=p;
+  });
+}
+if(view=='goal')goals().forEach((g,i)=>{const p=Math.min(1,g[2]),e=$('#pr'+i);if(e){e.value=p;set('#pc'+i,'%'+(p*100).toFixed(p<1?3:0))}});check()}
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+render();setInterval(tick,1000);
+</script></body></html>
